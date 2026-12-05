@@ -138,12 +138,12 @@ const Story: React.FC<StoryProps> = ({ language = "fr" }) => {
             >
               <motion.div
                 className="relative cursor-pointer overflow-hidden rounded-xl shadow-lg border border-gray-200/50"
-                onClick={() => openImage("/image6.jpg")}
+                onClick={() => openImage("/image6.webp")}
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               >
                 <img
-                  src="/image6.jpg"
+                  src="/image6.webp"
                   alt="Restaurant ambiance"
                   className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                 />
@@ -162,9 +162,9 @@ const Story: React.FC<StoryProps> = ({ language = "fr" }) => {
 
           <div className="grid md:grid-cols-3 gap-4">
             {[
-              { src: "/image2.jpg", alt: "Chef preparing food" },
-              { src: "/image3.jpg", alt: "Restaurant interior" },
-              { src: "/image4.jpg", alt: "Culinary dish" },
+              { src: "/image2.webp", alt: "Chef preparing food" },
+              { src: "/image3.webp", alt: "Restaurant interior" },
+              { src: "/image4.webp", alt: "Culinary dish" },
             ].map((image, index) => (
               <motion.div
                 key={index}
