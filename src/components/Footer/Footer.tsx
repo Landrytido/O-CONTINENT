@@ -176,7 +176,7 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
                     O'
                   </span>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600 ml-2">
-                    CONTINENT
+                    CONTINENG
                   </span>{" "}
                   {/* logo text */}
                 </h2>

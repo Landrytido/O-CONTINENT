@@ -8,8 +8,8 @@ const Logo = () => (
     transition={{ type: "spring", stiffness: 400, damping: 17 }}
   >
     <div className="text-2xl font-bold">
-      <span className="text-yellow-400">O '</span>
-      <span className="text-red-500 ml-1">CONTINENT</span>
+      <span className="text-yellow-400">O'</span>
+      <span className="text-red-500 ml-1">CONTINENG</span>
     </div>
   </motion.div>
 );
