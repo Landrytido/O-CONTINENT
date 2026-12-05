@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "emailjs-com";
 import {
@@ -210,6 +210,11 @@ const useForm = () => {
       if (!formData.people || parseInt(formData.people) < 1) {
         newErrors.people = "Le nombre de personnes est obligatoire";
       }
+      // Anti-spam : les messages de démarchage contiennent presque toujours un lien ou un e-mail
+      if (/https?:\/\/|www\.|\S+@\S+|\.(com|net|org|io)\b/i.test(formData.message)) {
+        newErrors.message =
+          "Les liens et adresses e-mail ne sont pas autorisés dans le message";
+      }
 
       setErrors(newErrors);
 
@@ -262,7 +267,21 @@ const ReservationLocation: React.FC<ReservationLocationProps> = ({
     formState: { errors },
   } = useForm();
 
+  // Anti-spam : champ piège invisible + durée minimale avant envoi
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const loadedAtRef = useRef(Date.now());
+
   const onSubmit = async (data: SubmittedData) => {
+    const filledHoneypot = !!honeypotRef.current?.value;
+    const tooFast = Date.now() - loadedAtRef.current < 5000;
+    if (filledHoneypot || tooFast) {
+      // On simule un succès sans rien envoyer, pour ne pas renseigner le robot
+      setIsSuccess(true);
+      reset();
+      setTimeout(() => setIsSuccess(false), 5000);
+      return;
+    }
+
     setIsSubmitting(true);
     setIsError(false);
 
@@ -627,7 +646,26 @@ const ReservationLocation: React.FC<ReservationLocationProps> = ({
                     disabled={isSubmitting}
                     whileFocus={{ scale: 1.01 }}
                   />
+                  {errors.message && (
+                    <p className="text-red-500 text-sm mt-1">{errors.message}</p>
+                  )}
                 </div>
+
+                <input
+                  ref={honeypotRef}
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: "-9999px",
+                    width: 1,
+                    height: 1,
+                    opacity: 0,
+                  }}
+                />
 
                 <div className="flex flex-col gap-3 pt-4">
                   <motion.button
