@@ -29,7 +29,7 @@ const MenuRowCarousel: React.FC<Props> = ({
       <button
         aria-label={`Scroll left row ${rowIndex + 1}`}
         onClick={() => scrollBy(-300)}
-        className="absolute -left-2 top-1/2 -translate-y-1/2 z-20 flex sm:flex items-center justify-center w-8 h-8 bg-white rounded-full shadow-md"
+        className="absolute -left-2 top-1/2 -translate-y-1/2 z-20 flex sm:flex items-center justify-center w-11 h-11 bg-white rounded-full shadow-md"
       >
         <ChevronLeft className="w-4 h-4 text-gray-600" />
       </button>
@@ -56,7 +56,7 @@ const MenuRowCarousel: React.FC<Props> = ({
       <button
         aria-label={`Scroll right row ${rowIndex + 1}`}
         onClick={() => scrollBy(300)}
-        className="absolute -right-2 top-1/2 -translate-y-1/2 z-20 flex sm:flex items-center justify-center w-8 h-8 bg-white rounded-full shadow-md"
+        className="absolute -right-2 top-1/2 -translate-y-1/2 z-20 flex sm:flex items-center justify-center w-11 h-11 bg-white rounded-full shadow-md"
       >
         <ChevronRight className="w-4 h-4 text-gray-600" />
       </button>

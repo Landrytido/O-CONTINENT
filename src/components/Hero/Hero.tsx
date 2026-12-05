@@ -26,9 +26,9 @@ const Hero: React.FC<HeroProps> = ({ language = "fr" }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const t = translations[language].hero;
   const backgroundImages = [
-    "/image2.jpg",
-    "/plat2.jpeg",
-    "/image6.jpg",
+    "/image2.webp",
+    "/plat2.webp",
+    "/image6.webp",
     "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2",
     "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2",
   ];
@@ -138,7 +138,7 @@ const Hero: React.FC<HeroProps> = ({ language = "fr" }) => {
 
       <div className="absolute inset-0 z-10 flex items-center justify-center">
         <motion.div
-          className="backdrop-blur-lg bg-gradient-to-br from-black/20 to-black/30 rounded-3xl border border-white/30 shadow-2xl p-12 md:p-12 lg:p-16 mx-4 max-w-5xl relative overflow-hidden"
+          className="backdrop-blur-lg bg-gradient-to-br from-black/20 to-black/30 rounded-3xl border border-white/30 shadow-2xl p-6 sm:p-12 md:p-12 lg:p-16 mx-4 max-w-5xl relative overflow-hidden"
           initial={{ opacity: 0, scale: 0.9, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
@@ -164,7 +164,7 @@ const Hero: React.FC<HeroProps> = ({ language = "fr" }) => {
               className="max-w-4xl mx-auto"
             >
               <motion.h1
-                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 relative"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-8 relative"
                 style={{ fontFamily: "Playfair Display, serif" }}
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -187,7 +187,7 @@ const Hero: React.FC<HeroProps> = ({ language = "fr" }) => {
               </motion.h1>
 
               <motion.p
-                className="text-white text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-8 font-light drop-shadow-lg leading-relaxed tracking-wide"
+                className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-8 font-light drop-shadow-lg leading-relaxed tracking-wide"
                 style={{ fontFamily: "Dancing Script, cursive" }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -301,7 +301,9 @@ const Hero: React.FC<HeroProps> = ({ language = "fr" }) => {
           <motion.button
             key={index}
             onClick={() => setCurrentImageIndex(index)}
-            className={`relative w-3 h-3 rounded-full transition-all duration-300 ${
+            aria-label={`Image ${index + 1}`}
+            aria-current={index === currentImageIndex}
+            className={`relative w-3 h-3 rounded-full transition-all duration-300 after:absolute after:-inset-2 after:content-[''] ${
               index === currentImageIndex
                 ? "bg-gradient-to-r from-yellow-400 to-amber-500 shadow-lg shadow-yellow-400/50"
                 : "bg-white/40 hover:bg-white/70"

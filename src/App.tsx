@@ -3,7 +3,7 @@ import Header from "./components/Header/Header";
 import Hero from "./components/Hero/Hero";
 import MenuSection from "./components/Menu/MenuSection";
 import Story from "./components/Story/Story";
-import Testimonials from "./components/Testimonials/Testimonials";
+import GoogleReviews from "./components/GoogleReviews/GoogleReviews";
 import Reservation from "./components/Reservation/Reservation";
 import Footer from "./components/Footer/Footer";
 
@@ -21,7 +21,7 @@ function App() {
         <Hero language={language} />
         <MenuSection language={language} />
         <Story language={language} />
-        <Testimonials language={language} />
+        <GoogleReviews language={language} />
         <Reservation language={language} />
       </main>
       <Footer language={language} />

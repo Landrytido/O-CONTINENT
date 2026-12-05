@@ -709,7 +709,7 @@ const ReservationLocation: React.FC<ReservationLocationProps> = ({
                     href={`https://wa.me/32465412732?text=${whatsappMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative group w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-green-500/25 transition-all duration-300"
+                    className="relative group w-full bg-transparent border-2 border-green-600 text-green-700 hover:bg-green-600 hover:text-white font-semibold py-3 px-6 rounded-full transition-all duration-300"
                     style={{ fontFamily: "Inter, sans-serif" }}
                     whileHover={{ scale: 1.02, y: -1 }}
                     whileTap={{ scale: 0.98 }}
@@ -738,7 +738,7 @@ const ReservationLocation: React.FC<ReservationLocationProps> = ({
             >
               <div className="relative h-64 rounded-2xl overflow-hidden shadow-lg border border-gray-200/50">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.123456789!2d4.3517103!3d50.8503396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDUxJzAxLjIiTiA0wrAyMScwNi4yIkU!5e0!3m2!1sfr!2sbe!4v1234567890123!5m2!1sfr!2sbe"
+                  src="https://www.google.com/maps?q=Chauss%C3%A9e+de+Mons+1081,+1070+Anderlecht,+Belgique&output=embed&hl=fr"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -823,7 +823,7 @@ const ReservationLocation: React.FC<ReservationLocationProps> = ({
                       </h4>
                       <motion.a
                         href="tel:+32465412732"
-                        className="text-gray-600 hover:text-yellow-600 transition-colors text-sm"
+                        className="inline-block py-2.5 text-gray-600 hover:text-yellow-600 transition-colors text-sm"
                         style={{ fontFamily: "Inter, sans-serif" }}
                         whileHover={{ scale: 1.02 }}
                       >

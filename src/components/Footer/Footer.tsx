@@ -2,8 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import {
   Facebook,
-  Instagram,
-  X,
   MapPin,
   Phone,
   Star,
@@ -192,27 +190,6 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
                 {t.tagline}
               </motion.p>
 
-              <motion.div
-                className="flex items-center space-x-2 mt-4"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-              >
-                {[...Array(5)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    animate={{ rotate: [0, 360] }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                      ease: "linear",
-                    }}
-                  >
-                    <Star className="w-3 h-3 text-yellow-400/60" />
-                  </motion.div>
-                ))}
-              </motion.div>
             </motion.div>
 
             <motion.div variants={itemVariants}>
@@ -260,7 +237,7 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
                   <Phone className="w-4 h-4 text-yellow-400 flex-shrink-0" />
                   <a
                     href="tel:+32465412732"
-                    className="text-gray-300 hover:text-yellow-400 transition-colors"
+                    className="inline-block py-2.5 text-gray-300 hover:text-yellow-400 transition-colors"
                   >
                     +32 465 412 732
                   </a>
@@ -291,9 +268,15 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
               >
                 {[
                   { href: "#menu", label: t.quickLinks.menu },
+                  {
+                    href: "#mission",
+                    label: language === "fr" ? "Notre histoire" : "Our story",
+                  },
+                  {
+                    href: "#reviews",
+                    label: language === "fr" ? "Avis clients" : "Reviews",
+                  },
                   { href: "#reservation", label: t.quickLinks.reservation },
-
-                  { href: "#contact", label: t.quickLinks.contact },
                 ].map((link, index) => (
                   <motion.li
                     key={`${link.href}-${index}`}
@@ -303,7 +286,7 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
                   >
                     <motion.a
                       href={link.href}
-                      className="relative text-gray-300 hover:text-yellow-400 transition-colors duration-300 flex items-center space-x-2 group"
+                      className="relative text-gray-300 hover:text-yellow-400 transition-colors duration-300 flex items-center space-x-2 group py-2.5"
                       whileHover={{ x: 8 }}
                     >
                       <motion.div
@@ -346,21 +329,19 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
                     Icon: Facebook,
                     href: "https://www.facebook.com/profile.php?id=61577275866665",
                     color: "hover:text-blue-400",
+                    label: "Facebook",
                   },
                   {
-                    Icon: Instagram,
-                    href: "https://instagram.com",
-                    color: "hover:text-pink-400",
-                  },
-                  {
-                    Icon: X,
-                    href: "https://x.com",
-                    color: "hover:text-gray-300",
+                    Icon: MapPin,
+                    href: "https://www.google.com/maps/place/O+Contineng/@50.8238942,4.2954994,17z/data=!3m1!4b1!4m6!3m5!1s0x47c3c7ee80ca9dbd:0xac68d9056c1e33c1!8m2!3d50.8238942!4d4.2954994",
+                    color: "hover:text-green-400",
+                    label: "Google Maps",
                   },
                 ].map((social, index) => (
                   <motion.a
                     key={social.href}
                     href={social.href}
+                    aria-label={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`relative group p-3 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-yellow-400 ${social.color} transition-all duration-300`}
@@ -382,7 +363,7 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
               </div>
 
               <motion.p
-                className="text-gray-400 text-sm leading-relaxed"
+                className="text-gray-300 text-sm leading-relaxed"
                 style={{ fontFamily: "Inter, sans-serif" }}
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -415,7 +396,7 @@ const Footer: React.FC<FooterProps> = ({ language = "fr" }) => {
             transition={{ duration: 0.8 }}
           >
             <p
-              className="text-gray-500 flex items-center justify-center space-x-2"
+              className="text-gray-400 flex items-center justify-center space-x-2"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
               <span>

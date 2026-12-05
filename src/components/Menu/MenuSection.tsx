@@ -88,17 +88,21 @@ const PaginationButton = memo(
     disabled,
     children,
     isActive = false,
+    label,
   }: {
     onClick: () => void;
     disabled?: boolean;
     children: React.ReactNode;
     isActive?: boolean;
+    label?: string;
   }) => (
     <motion.button
       onClick={onClick}
       disabled={disabled}
+      aria-label={label}
+      aria-current={isActive ? "page" : undefined}
       className={`
-        px-4 py-2 rounded-full font-medium transition-all duration-300
+        min-h-[44px] min-w-[44px] px-4 py-2 rounded-full font-medium transition-all duration-300
         ${
           isActive
             ? "bg-gradient-to-r from-yellow-400 to-amber-500 text-black shadow-lg"
@@ -173,7 +177,7 @@ const MenuSection: React.FC<MenuSectionProps> = memo(({ language = "fr" }) => {
 
       <section
         id="menu"
-        className="py-16 bg-gradient-to-b from-gray-50 via-white to-gray-50 overflow-hidden"
+        className="relative py-16 bg-white overflow-hidden"
       >
         {/* Background decorations */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -365,6 +369,7 @@ const MenuSection: React.FC<MenuSectionProps> = memo(({ language = "fr" }) => {
                         goToPreviousPage();
                       }}
                       disabled={!filterStats.hasPreviousPage}
+                      label={language === "fr" ? "Page précédente" : "Previous page"}
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </PaginationButton>
@@ -393,6 +398,7 @@ const MenuSection: React.FC<MenuSectionProps> = memo(({ language = "fr" }) => {
                         goToNextPage();
                       }}
                       disabled={!filterStats.hasNextPage}
+                      label={language === "fr" ? "Page suivante" : "Next page"}
                     >
                       <ChevronRight className="w-4 h-4" />
                     </PaginationButton>

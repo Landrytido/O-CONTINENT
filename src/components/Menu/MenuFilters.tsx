@@ -114,13 +114,13 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
 
     return (
       <div className="space-y-4">
-        <div className="md:max-w-4xl md:mx-auto">
+        <div className="md:max-w-6xl md:mx-auto">
           {/* LIGNE 1 : Catégories */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex gap-2 flex-nowrap md:flex-wrap overflow-x-auto md:overflow-visible no-scrollbar py-2 px-2 snap-x md:justify-center"
+            className="flex gap-2 flex-nowrap md:grid md:grid-cols-5 overflow-x-auto md:overflow-visible no-scrollbar py-2 px-2 snap-x"
           >
             {allCategories.map((category, index) => {
               const IconComponent = getIcon(category.icon);
@@ -131,7 +131,7 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
                 <motion.button
                   key={category.id}
                   onClick={() => onCategoryChange(category.id)}
-                  className={`relative flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full transition-all duration-300 ${
+                  className={`relative flex-shrink-0 flex items-center md:justify-center gap-2 whitespace-nowrap px-3 lg:px-4 py-2.5 rounded-full transition-all duration-300 ${
                     isActive
                       ? `bg-gradient-to-r ${category.color} text-white shadow-lg`
                       : "bg-white border border-gray-200 text-gray-600 hover:border-yellow-400 hover:shadow-md"
@@ -178,15 +178,15 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
           >
             <motion.button
               onClick={onSignatureToggle}
-              className={`flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-3 md:py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                 showSignature
                   ? "bg-gradient-to-r from-yellow-400 to-amber-500 text-black shadow-lg"
-                  : "bg-white border border-gray-200 text-gray-600 hover:border-yellow-400"
+                  : "bg-transparent border border-dashed border-gray-300 text-gray-600 hover:border-yellow-400"
               }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Star className="w-4 h-4" />
+              <Star className="w-3.5 h-3.5" />
               <span>{t.signature}</span>
               {showSignature && (
                 <motion.div
@@ -199,15 +199,15 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
 
             <motion.button
               onClick={onPopularToggle}
-              className={`flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-3 md:py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                 showPopular
                   ? "bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg"
-                  : "bg-white border border-gray-200 text-gray-600 hover:border-red-400"
+                  : "bg-transparent border border-dashed border-gray-300 text-gray-600 hover:border-red-400"
               }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <TrendingUp className="w-4 h-4" />
+              <TrendingUp className="w-3.5 h-3.5" />
               <span>{t.popular}</span>
               {showPopular && (
                 <motion.div
@@ -220,15 +220,15 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
 
             <motion.button
               onClick={onWeekendToggle}
-              className={`flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-3 md:py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                 showWeekendOnly
                   ? "bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg"
-                  : "bg-white border border-gray-200 text-gray-600 hover:border-purple-400"
+                  : "bg-transparent border border-dashed border-gray-300 text-gray-600 hover:border-purple-400"
               }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Clock className="w-4 h-4" />
+              <Clock className="w-3.5 h-3.5" />
               <span>{t.weekend}</span>
               {showWeekendOnly && (
                 <motion.div
@@ -254,6 +254,7 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
             <input
               type="text"
               placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full pl-12 pr-10 py-3 bg-white border border-gray-200 rounded-full focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all text-sm"
@@ -281,6 +282,7 @@ const MenuFilters: React.FC<MenuFiltersProps> = memo(
               <div className="relative w-32">
                 <input
                   type="range"
+                  aria-label="Prix maximum"
                   min={priceStats.min}
                   max={priceStats.max}
                   value={priceRange[1]}

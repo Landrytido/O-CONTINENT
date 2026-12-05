@@ -161,7 +161,7 @@ const Location: React.FC<LocationProps> = ({ language = "fr" }) => {
               className="relative h-[350px] rounded-2xl overflow-hidden shadow-lg border border-gray-200/50"
             >
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.123456789!2d4.3517103!3d50.8503396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDUxJzAxLjIiTiA0wrAyMScwNi4yIkU!5e0!3m2!1sfr!2sbe!4v1234567890123!5m2!1sfr!2sbe"
+                src="https://www.google.com/maps?q=Chauss%C3%A9e+de+Mons+1081,+1070+Anderlecht,+Belgique&output=embed&hl=fr"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
